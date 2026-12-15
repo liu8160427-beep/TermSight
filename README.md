@@ -18,7 +18,7 @@ A read-only MCP server that lets your AI assistant inspect the Linux terminal yo
 
 ### 安装与连接
 
-已在 Ubuntu 24.04、GNOME Terminal、X11、Bash 上验证。CI 使用 Xvfb 和 Xfce Terminal 做集成测试。GNOME Console、Ptyxis、MATE Terminal、Tilix、Terminator 为实验性支持，需通过 AT-SPI 提供可见的终端文本。Wayland 尚未验证。需要同一用户的图形桌面会话，不能直接读取无桌面服务器上的 TTY。
+已在 Ubuntu 24.04、GNOME Terminal、X11、Bash 上验证。Xfce Terminal 已通过 Xvfb 虚拟桌面集成测试。GNOME Console、Ptyxis、MATE Terminal、Tilix、Terminator 为实验性支持，需通过 AT-SPI 提供可见的终端文本。Wayland 尚未验证。需要同一用户的图形桌面会话，不能直接读取无桌面服务器上的 TTY。
 
 在 Ubuntu 上安装并全局注册到 OpenCode：
 
