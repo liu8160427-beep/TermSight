@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">TermSight</title>
+  <defs>
+    <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#57f5c5"/>
+      <stop offset="1" stop-color="#5caaff"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="29" fill="#101c33"/>
+  <g stroke="url(#iris)" fill="none" stroke-width="6">
+    <path d="M14 64Q64 2 114 64Q64 126 14 64Z"/>
+    <circle cx="64" cy="64" r="30"/>
+  </g>
+  <path d="m49 54 11 10-11 10m18 0h12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

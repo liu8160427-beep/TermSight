@@ -1,10 +1,16 @@
+<p align="center"><img src="assets/logo.svg" width="104" alt="TermSight"></p>
+
 # TermSight · 终端之眼
+
+[![Tests](https://github.com/liu8160427-beep/TermSight/actions/workflows/test.yml/badge.svg)](https://github.com/liu8160427-beep/TermSight/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-20b69c)](LICENSE)
+[版本下载 · Releases](https://github.com/liu8160427-beep/TermSight/releases)
 
 [简体中文](#简体中文) · [English](#english)
 
-让 AI 助手按需读取你正在使用的 GNOME 终端，无需复制输出或切换到 tmux。
+让 AI 助手按需读取你正在使用的 Linux 终端，无需复制输出或切换到 tmux。
 
-A read-only MCP server that lets your AI assistant inspect the GNOME Terminal you already use. No copy-pasting or tmux session required.
+A read-only MCP server that lets your AI assistant inspect the Linux terminal you already use. No copy-pasting or tmux session required.
 
 ## 简体中文
 
@@ -12,19 +18,19 @@ A read-only MCP server that lets your AI assistant inspect the GNOME Terminal yo
 
 ### 安装与连接
 
-已验证环境：Ubuntu 24.04、GNOME Terminal、X11、Bash。其他终端、Wayland 和纯 SSH 服务器尚未验证。MCP 客户端需要在同一用户的图形桌面会话中运行。
+已在 Ubuntu 24.04、GNOME Terminal、X11、Bash 上验证。CI 使用 Xvfb 和 Xfce Terminal 做集成测试。GNOME Console、Ptyxis、MATE Terminal、Tilix、Terminator 为实验性支持，需通过 AT-SPI 提供可见的终端文本。Wayland 尚未验证。需要同一用户的图形桌面会话，不能直接读取无桌面服务器上的 TTY。
+
+在 Ubuntu 上安装并全局注册到 OpenCode：
 
 ```bash
 sudo apt install git python3-venv python3-gi gir1.2-atspi-2.0
 git clone https://github.com/liu8160427-beep/TermSight.git
 cd TermSight
-python3 -m venv venv
-venv/bin/python -m pip install -r requirements.txt
-opencode mcp add terminal_reader --global -- "$PWD/venv/bin/python" "$PWD/server.py"
+./install.sh --opencode
 opencode mcp list
 ```
 
-使用其他支持本地 stdio 的 MCP 客户端时，将启动命令设为项目内 `venv/bin/python` 的绝对路径，参数为 `server.py` 的绝对路径。系统的 `/usr/bin/python3` 负责访问桌面接口。
+其他 MCP 客户端：运行 `./install.sh`，将脚本打印的两个绝对路径分别填入 stdio 配置的 `command` 和 `args`（单元素数组）。保留项目目录，运行时需要其中的脚本和虚拟环境。
 
 ### 试一试
 
@@ -48,19 +54,19 @@ Run a command in your usual terminal, then ask your assistant, “Why did that c
 
 ### Installation
 
-Tested on Ubuntu 24.04 with GNOME Terminal, X11, and Bash. Other terminals, Wayland, and SSH-only environments are unverified. Run your MCP client in the same user's graphical desktop session.
+Tested on Ubuntu 24.04 with GNOME Terminal, X11, and Bash. CI exercises Xfce Terminal under Xvfb. GNOME Console, Ptyxis, MATE Terminal, Tilix, and Terminator are experimental and must expose visible terminal text through AT-SPI. Wayland is unverified. Run the client in the same user's graphical session; headless TTYs are not accessible.
+
+Install on Ubuntu and register globally with OpenCode:
 
 ```bash
 sudo apt install git python3-venv python3-gi gir1.2-atspi-2.0
 git clone https://github.com/liu8160427-beep/TermSight.git
 cd TermSight
-python3 -m venv venv
-venv/bin/python -m pip install -r requirements.txt
-opencode mcp add terminal_reader --global -- "$PWD/venv/bin/python" "$PWD/server.py"
+./install.sh --opencode
 opencode mcp list
 ```
 
-For other local stdio MCP clients, use the absolute path to `venv/bin/python` as the command and the absolute path to `server.py` as its argument. The reader uses the system `/usr/bin/python3` to access the desktop.
+For other local stdio MCP clients, run `./install.sh`. Use the printed interpreter path as `command` and the script path as the only item in `args`. Keep this directory in place: the client uses the scripts and virtual environment at runtime.
 
 ### Try it
 
@@ -87,3 +93,7 @@ Run the command below from the project directory to test prompt detection and re
 ```bash
 python3 -m unittest -v
 ```
+
+### 许可 · License
+
+[MIT](LICENSE) © 2026 liu8160427-beep
